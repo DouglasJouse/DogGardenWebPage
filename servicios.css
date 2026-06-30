@@ -1,0 +1,300 @@
+:root {
+            --black:  #000000;
+            --pink:   #FB22E1;
+            --yellow: #FFFF00;
+            --gold:   #D4AF37;
+            --white:  #FFFFFF;
+            --nav-h:  70px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-h);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            background: rgba(0,0,0,.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(251,34,225,.25);
+        }
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo span {
+            display: inline-block;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--pink);
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.7);
+            text-decoration: none;
+            position: relative;
+            transition: color .2s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--pink);
+            transition: width .25s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--pink);
+            color: var(--black) !important;
+            padding: 9px 20px;
+            border-radius: 2px;
+            font-weight: 500 !important;
+            letter-spacing: 1px !important;
+            transition: background .2s, transform .15s !important;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { background: var(--yellow) !important; transform: translateY(-1px); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px; height: 2px;
+            background: var(--white);
+            transition: all .3s;
+        }
+
+        /* ── HEADER SECCIÓN ── */
+        .servicios-header {
+            padding: calc(var(--nav-h) + 60px) 48px 56px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .style-p {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .style-p::before {
+            content: '';
+            display: block;
+            width: 28px; height: 1px;
+            background: var(--pink);
+        }
+        .style-tittle {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 6vw, 72px);
+            letter-spacing: 2px;
+            line-height: 1;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .style-tittle span { color: var(--pink); }
+        .servicios-intro {
+            font-size: 15px;
+            font-weight: 300;
+            color: rgba(255,255,255,.5);
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        /* ── GRID DE CARDS ── */
+        .servicios-wrap {
+            padding: 64px 48px 100px;
+        }
+
+        .servicios-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* ── CARD ── */
+        .srv-card {
+            background: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform .25s;
+        }
+        .srv-card:hover { transform: translateY(-4px); }
+
+        .srv-card-img {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+        .srv-card-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(.75) saturate(.8);
+            transition: transform .6s ease, filter .4s;
+        }
+        .srv-card:hover .srv-card-img img {
+            transform: scale(1.06);
+            filter: brightness(.6) saturate(1);
+        }
+        .srv-card-num {
+            position: absolute;
+            top: 14px; left: 14px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--pink);
+            background: rgba(0,0,0,.6);
+            padding: 4px 10px;
+            border-left: 2px solid var(--pink);
+        }
+
+        .srv-card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            border: 1px solid rgba(255,255,255,.06);
+            border-top: none;
+        }
+
+        .srv-card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 1.5px;
+            color: var(--white);
+            margin-bottom: 6px;
+            transition: color .2s;
+        }
+        .srv-card:hover .srv-card-title { color: var(--yellow); }
+
+        .srv-card-divider {
+            width: 32px; height: 1px;
+            background: rgba(251,34,225,.4);
+            margin-bottom: 14px;
+        }
+
+        .srv-card-price-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.3);
+            margin-bottom: 4px;
+        }
+        .srv-card-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 1px;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .srv-card-price span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(255,255,255,.35);
+            letter-spacing: 0;
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: transparent;
+            border: 1px solid rgba(37,211,102,.4);
+            color: #25D366;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 2px;
+            margin-top: auto;
+            transition: background .2s, border-color .2s, color .2s;
+        }
+        .btn-wa:hover {
+            background: #25D366;
+            border-color: #25D366;
+            color: var(--black);
+        }
+        .btn-wa svg { flex-shrink: 0; transition: transform .2s; }
+        .btn-wa:hover svg { transform: scale(1.1); }
+
+        /* ── WHATSAPP FLOTANTE ── */
+        .wa-float {
+            position: fixed;
+            bottom: 28px; right: 28px;
+            z-index: 200;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,.4);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .wa-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 28px rgba(37,211,102,.55);
+        }
+        .wa-float svg { width: 28px; height: 28px; }
+
+        /* ── KEYFRAMES ── */
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav { padding: 0 24px; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .servicios-header { padding: calc(var(--nav-h) + 40px) 24px 40px; }
+            .servicios-wrap { padding: 48px 24px 80px; }
+            .servicios-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 540px) {
+            .servicios-cards { grid-template-columns: 1fr; }
+        }
